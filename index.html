@@ -3,40 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Speedrun Oyun Rekorları - Standalone</title>
+  <title>Speedrun Hall of Fame & Oyun Dünya Rekorları</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fa520f' stroke='%2344403c' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif' font-weight='800' font-size='13' letter-spacing='-0.5'%3EMK%3C/text%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="css/mistral-theme.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1917' stroke='%2344403c' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,Inter,sans-serif' font-weight='800' font-size='13' letter-spacing='-0.5'%3EMK%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css">
-  
+  <link rel="stylesheet" href="css/mistral-theme.css">
   <style>
-    :root { --mistral-ink: #1c1917; --mistral-slate: #78716c; --mistral-stone: #a8a29e; --mistral-hairline: #e7e5e4; --mistral-cream: #f5f5f4; --mistral-beige-deep: #d6d3d1; }
-    body { font-family: 'Inter', sans-serif; background-color: #fafaf9; color: var(--mistral-ink); }
-    h1, h2, .font-editorial { font-family: 'Newsreader', serif; }
+    :root {
+      --mistral-ink: #1c1917;
+      --mistral-slate: #78716c;
+      --mistral-stone: #a8a29e;
+      --mistral-hairline: #e7e5e4;
+      --mistral-cream: #f5f5f4;
+      --mistral-cream-deeper: #e7e5e4;
+      --mistral-cream-light: #fafaf9;
+      --mistral-beige-deep: #d6d3d1;
+      --mistral-orange: #fa520f;
+      --mistral-orange-deep: #e04400;
+    }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #fafaf9; color: var(--mistral-ink); }
+    h1, h2, h3, h4, .font-editorial { font-family: 'Newsreader', serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .bg-mistral-cream { background-color: var(--mistral-cream); }
+    .bg-mistral-cream-deeper { background-color: var(--mistral-cream-deeper); }
+    .bg-mistral-cream-light { background-color: var(--mistral-cream-light); }
     .text-mistral-ink { color: var(--mistral-ink); }
     .text-mistral-slate { color: var(--mistral-slate); }
     .text-mistral-stone { color: var(--mistral-stone); }
-    .bg-mistral-cream { background-color: var(--mistral-cream); }
+    .text-mistral-orange { color: var(--mistral-orange); }
+    .bg-mistral-orange { background-color: var(--mistral-orange); }
+    .bg-mistral-orange-deep { background-color: var(--mistral-orange-deep); }
+    .hover\\:bg-mistral-orange-deep:hover { background-color: var(--mistral-orange-deep) !important; }
+    .hover\\:bg-mistral-orange:hover { background-color: var(--mistral-orange) !important; }
     .border-mistral-hairline { border-color: var(--mistral-hairline); }
-    .bg-mistral-canvas { background-color: #0f172a; }
+    .border-mistral-beige-deep { border-color: var(--mistral-beige-deep); }
+    button[class*="bg-mistral-orange"] { color: #ffffff !important; }
   </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="p-4 sm:p-8">
   <div class="max-w-6xl mx-auto">
-    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="flex items-center gap-3">
-          <a href="https://github.com/melihkarasu" target="_blank" class="text-mistral-slate hover:text-teal-500 transition text-sm flex items-center gap-1">&larr; GitHub Profiline Dön</a>
-          <span class="text-mistral-stone">|</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-600 text-xs font-semibold">Open Source Edition</span>
+    <!-- Üst Başlık & Navigasyon -->
+      <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-normal font-editorial tracking-tight mt-1.5 text-mistral-ink flex items-center gap-2">
+            <span>⚡</span> Speedrun Hall of Fame & Oyun Dünya Rekorları
+          </h1>
+          <p class="text-mistral-slate text-sm mt-0.5 font-normal">
+            Speedrun.com açık veritabanı ile efsanevi video oyunlarının kırılması güç dünya rekoru bitirme süreleri (WR), şampiyon oyuncular ve kurallar.
+          </p>
         </div>
-        <h1 class="text-3xl sm:text-4xl font-normal font-editorial tracking-tight mt-1.5 text-mistral-ink flex items-center gap-2"><span>⚡</span> Speedrun Oyun Rekorları</h1>
+
+        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-mistral-hairline text-xs text-mistral-ink shadow-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+          <span class="font-medium" id="speedrun-status">Canlı Rekorlar Açık</span>
+        </div>
       </div>
-    </div>
-    
+
+      <!-- REKOR KARTLARI IZGARASI -->
+      <div id="speedrun-loading" class="py-16 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-mistral-cream text-mistral-ink border border-mistral-beige-deep text-xs font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full bg-mistral-orange animate-ping"></span>
+          <span>Speedrun.com dünya rekorları taranıyor...</span>
+        </div>
+      </div>
+
+      <div id="speedrun-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <!-- JS ile çizilir -->
+      </div>
+
+      <!-- BİLGİ VE REKOR KONSEPTİ KARTI -->
+      <div class="p-6 rounded-2xl bg-mistral-cream border border-mistral-beige-deep text-xs text-mistral-slate space-y-3 mb-16">
+        <h3 class="text-sm font-bold font-editorial text-mistral-ink flex items-center gap-2">
+          <span>🏆</span> Speedrun Kategorileri Ne Anlama Gelir?
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+          <div class="p-3 rounded-xl bg-white border border-mistral-hairline">
+            <strong class="text-mistral-ink block mb-0.5">Any% (Herhangi Bir Yüzde):</strong>
+            <span>Oyunu baştan sona en hızlı şekilde bitirmeyi hedefler; yan görevler veya toplanabilir öğeler önemsenmez.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-mistral-hairline">
+            <strong class="text-mistral-ink block mb-0.5">100% (Tamamlama):</strong>
+            <span>Oyunun tüm bölümlerini, gizli yıldızlarını, başarımlarını ve toplanabilir tüm nesnelerini eksiksiz bitirme rekorudur.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-mistral-hairline">
+            <strong class="text-mistral-ink block mb-0.5">Glitchless (Hilesiz / Doğal):</strong>
+            <span>Oyun içi yazılım hatalarından (duvardan geçme, harita dışına çıkma vb.) faydalanmadan, yapımcının tasarladığı mekaniklerle koşulur.</span>
+          </div>
+        </div>
+      </div>
   </div>
+
+  <footer class="mt-16 text-center text-xs text-mistral-stone border-t border-mistral-hairline pt-6">
+    <p>Açık Kaynak Standalone Sürüm • Kaynak: <a href="https://www.speedrun.com/" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">Speedrun.com</a> • <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener" class="underline hover:text-mistral-ink">Public APIs</a></p>
+  </footer>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
