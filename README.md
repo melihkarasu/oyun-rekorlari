@@ -9,7 +9,7 @@ Speedrun.com açık veritabanı ile popüler video oyunlarının dünya rekoru b
 
 ## 🚀 Hızlı Başlangıç
 1. Bu repoyu klonlayın.
-2.  dosyasını tarayıcıda açın.
+2. `index.html` dosyasını tarayıcıda açın.
 
 
 
