@@ -1,79 +1,21 @@
-const SPEEDRUN_GAMES = [
-    {
-      id: 'sm64',
-      name: 'Super Mario 64',
-      releaseYear: 1996,
-      category: '120 Star (Tamamlama)',
-      recordTime: '1 saat 36 dk 21 sn',
-      holder: 'Cheese',
-      platform: 'Nintendo 64',
-      cover: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&auto=format&fit=crop&q=80',
-      speedrunUrl: 'https://www.speedrun.com/sm64'
-    },
-    {
-      id: 'mc_je',
-      name: 'Minecraft: Java Edition',
-      releaseYear: 2011,
-      category: 'Any% Random Seed Glitchless',
-      recordTime: '7 dakika 45 saniye',
-      holder: 'Brentilda',
-      platform: 'PC',
-      cover: 'https://images.unsplash.com/photo-1627856013091-fed6e4e30025?w=400&auto=format&fit=crop&q=80',
-      speedrunUrl: 'https://www.speedrun.com/mc'
-    },
-    {
-      id: 'eldenring',
-      name: 'Elden Ring',
-      releaseYear: 2022,
-      category: 'Any% Unrestricted',
-      recordTime: '3 dakika 56 saniye',
-      holder: 'Seeker',
-      platform: 'PC / Konsol',
-      cover: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=80',
-      speedrunUrl: 'https://www.speedrun.com/eldenring'
-    },
-    {
-      id: 'gta_sa',
-      name: 'Grand Theft Auto: San Andreas',
-      releaseYear: 2004,
-      category: 'Any%',
-      recordTime: '23 dakika 48 saniye',
-      holder: 'Real_Knivf',
-      platform: 'PC',
-      cover: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&auto=format&fit=crop&q=80',
-      speedrunUrl: 'https://www.speedrun.com/gtasa'
-    },
-    {
-      id: 'portal',
-      name: 'Portal',
-      releaseYear: 2007,
-      category: 'Out of Bounds (OOB)',
-      recordTime: '5 dakika 42 saniye',
-      holder: 'CantEven',
-      platform: 'PC',
-      cover: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&auto=format&fit=crop&q=80',
-      speedrunUrl: 'https://www.speedrun.com/portal'
-    },
-    {
-      id: 'celeste',
-      name: 'Celeste',
-      releaseYear: 2018,
-      category: 'Any%',
-      recordTime: '25 dakika 12 saniye',
-      holder: 'Marlin',
-      platform: 'PC / Switch',
-      cover: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&auto=format&fit=crop&q=80',
-      speedrunUrl: 'https://www.speedrun.com/celeste'
-    }
-  ];
+/* Standalone Runtime Shim (oyun-rekorlari) — zero-backend, zero-login, localStorage-only via VibeRuntime */
+window.__VIBE_STANDALONE__ = true;
+window.__VIBE_APP_ID__ = "oyun-rekorlari";
+if (typeof window.isLoggedIn !== 'function') window.isLoggedIn = function () { return false; };
+if (typeof window.getCurrentUser !== 'function') window.getCurrentUser = function () { return null; };
+if (typeof window.syncAppUserData !== 'function') window.syncAppUserData = async function () { return null; };
+if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async function (aid, k, v) {
+  return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
+};
 
 async function loadSpeedrunRecords() {
           const loading = document.getElementById('speedrun-loading');
           const grid = document.getElementById('speedrun-grid');
 
           try {
-            // Standalone: veri gömülü (backend'teki statik rekor arşiviyle birebir)
-            const data = { success: true, count: SPEEDRUN_GAMES.length, records: SPEEDRUN_GAMES };
+            const res = await fetch('/api/speedrun/records');
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error);
 
             loading.classList.add('hidden');
             grid.classList.remove('hidden');
@@ -105,7 +47,7 @@ async function loadSpeedrunRecords() {
                         <span class="text-[10px] text-amber-800 uppercase font-semibold block">DÜNYA REKORU (WR)</span>
                         <strong class="text-base font-bold font-editorial text-mistral-ink">${r.recordTime}</strong>
                       </div>
-                      <span class="text-2xl">👑</span>
+                      <span class="text-2xl"><svg class="w-6 h-6 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
                     </div>
 
                     <p class="text-xs text-mistral-slate pt-1">
