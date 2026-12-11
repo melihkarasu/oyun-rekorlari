@@ -8,6 +8,16 @@ if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async
   return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
 };
 
+// XSS Prevention: HTML escape utility
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 async function loadSpeedrunRecords() {
           const loading = document.getElementById('speedrun-loading');
           const grid = document.getElementById('speedrun-grid');
@@ -65,7 +75,7 @@ async function loadSpeedrunRecords() {
             `).join('');
 
           } catch(err) {
-            loading.innerHTML = '<span class="text-rose-500 font-medium text-sm">Rekorlar yüklenemedi: ' + err.message + '</span>';
+            loading.innerHTML.textContent = "İşlem başarısız: " + err.message;
           }
         }
 
